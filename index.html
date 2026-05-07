@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Queue - نظام الطوابير الذكي</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-list-ol"></i>
+                <h1>Smart Queue</h1>
+            </div>
+            <div class="header-info">
+                <span id="current-time"></span>
+                <span id="current-date"></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Control Panel -->
+            <section class="control-panel">
+                <div class="panel-grid">
+                    <div class="panel-card">
+                        <h3>إدارة الطابور</h3>
+                        <div class="control-buttons">
+                            <button id="nextCustomer" class="btn-primary">
+                                <i class="fas fa-arrow-left"></i>
+                                العميل التالي
+                            </button>
+                            <button id="resetQueue" class="btn-secondary">
+                                <i class="fas fa-redo"></i>
+                                إعادة تعيين
+                            </button>
+                        </div>
+                        <div class="queue-stats">
+                            <div class="stat">
+                                <span class="stat-number" id="currentNumber">000</span>
+                                <span class="stat-label">العميل الحالي</span>
+                            </div>
+                            <div class="stat">
+                                <span class="stat-number" id="waitingCount">0</span>
+                                <span class="stat-label">في الانتظار</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="panel-card">
+                        <h3>إضافة عميل جديد</h3>
+                        <div class="add-customer">
+                            <input type="text" id="customerName" placeholder="اسم العميل (اختياري)">
+                            <button id="addCustomer" class="btn-success">
+                                <i class="fas fa-plus"></i>
+                                إضافة
+                            </button>
+                        </div>
+                        <div class="quick-numbers">
+                            <button class="quick-btn" data-number="1">VIP 1</button>
+                            <button class="quick-btn" data-number="2">VIP 2</button>
+                            <button class="quick-btn" data-number="3">VIP 3</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Queue Display -->
+            <section class="queue-display">
+                <div class="display-card">
+                    <div class="display-main">
+                        <div class="current-customer" id="currentCustomerDisplay">
+                            <h2>000</h2>
+                            <p>العميل الحالي</p>
+                        </div>
+                    </div>
+                    <div class="display-sub">
+                        <div class="next-customers">
+                            <h4>الأعداد القادمة</h4>
+                            <div id="nextNumbers"></div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Waiting List -->
+            <section class="waiting-list">
+                <h3><i class="fas fa-users"></i> قائمة الانتظار</h3>
+                <div id="waitingList" class="waiting-list-container"></div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Audio Notification -->
+    <audio id="notificationSound" preload="auto">
+        <source src="data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcA..." type="audio/wav">
+    </audio>
+
+    <script src="script.js"></script>
+</body>
+</html>
